@@ -1,34 +1,14 @@
 *This project has been created as part of the 42 curriculum by alehamad.*
 
-<div align="center">
+# fract-ol
 
-# 🌀 fract-ol
+An interactive fractal explorer, written from scratch in C with the MiniLibX.
 
-**An interactive fractal explorer, written from scratch in C with the MiniLibX.**
+![language](https://img.shields.io/badge/language-C-000000?style=flat-square)
+![school](https://img.shields.io/badge/school-42-000000?style=flat-square)
+![graphics](https://img.shields.io/badge/graphics-MiniLibX-000000?style=flat-square)
 
-![Language](https://img.shields.io/badge/language-C-00599C?style=flat-square&logo=c)
-![School](https://img.shields.io/badge/school-42-000000?style=flat-square)
-![Norm](https://img.shields.io/badge/norminette-passing-success?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Graphics](https://img.shields.io/badge/graphics-MiniLibX-8A2BE2?style=flat-square)
-
-[Overview](#-overview) •
-[Features](#-features) •
-[Getting started](#-getting-started) •
-[Controls](#-controls) •
-[How it works](#-how-it-works) •
-[Examples](#-examples) •
-[Author](#-author)
-
-<br>
-
-<img src="assets/mandelbrot.png" alt="The Mandelbrot set rendered by fract-ol" width="600">
-
-</div>
-
----
-
-## 📖 Overview
+## Overview
 
 **fract-ol** renders the **Mandelbrot**, **Julia** and **Burning Ship** sets in an 800×800 window and lets you explore them in real time: zoom towards the mouse, move around, change the precision and switch between colour palettes.
 
@@ -41,9 +21,7 @@ The goal of the project is to learn the basics of computer graphics and of the c
 
 Everything is written in C (Norm-compliant) on top of our own `libft` and the school's **MiniLibX** (X11).
 
----
-
-## ✨ Features
+## Features
 
 ### Fractals
 
@@ -76,15 +54,12 @@ A point is considered **out of the set** as soon as `|z|² > 4`, otherwise it is
 | Range | Julia parameters must stay within `[-40, 40]` |
 | Error | Any invalid input prints the usage and exits with status `1` |
 
----
-
-## 🚀 Getting started
+## Build
 
 ### Requirements
 
-- Linux with an X server (works under **WSL2 / WSLg**)
-- `cc` / `gcc`
-- `make`
+- Linux with an X server (works under WSL2 / WSLg)
+- `cc` / `gcc` and `make`
 - `git` and an internet connection on the first build (to fetch `libft` and the MiniLibX)
 - X11 development headers
 
@@ -93,24 +68,15 @@ A point is considered **out of the set** as soon as `|z|² > 4`, otherwise it is
 sudo apt install build-essential xorg libxext-dev libx11-dev zlib1g-dev libbsd-dev
 ```
 
-### Build & run
+### Compile
 
 ```bash
 git clone <repository-url> fractol
 cd fractol
 make
-./fractol mandelbrot
 ```
 
-> `libft` and `minilibx-linux` are not stored in this repository: on the first `make`, they are cloned automatically from [Skulay/libft](https://github.com/Skulay/libft) and [42Paris/minilibx-linux](https://github.com/42Paris/minilibx-linux).
-
-### Usage
-
-```
-./fractol mandelbrot
-./fractol julia <real> <imag>
-./fractol burningship
-```
+`libft` and `minilibx-linux` are not stored in this repository: on the first `make`, they are cloned automatically from [Skulay/libft](https://github.com/Skulay/libft) and [42Paris/minilibx-linux](https://github.com/42Paris/minilibx-linux).
 
 ### Make rules
 
@@ -122,22 +88,26 @@ make
 | `make distclean` | `fclean`, then delete the cloned `libft/` and `minilibx-linux/` |
 | `make re` | `fclean` then `all` |
 
----
+## Usage
 
-## 🎮 Controls
+```
+./fractol mandelbrot
+./fractol julia <real> <imag>
+./fractol burningship
+```
+
+### Controls
 
 | Input | Action |
 |---|---|
-| 🖱️ Scroll up / down | Zoom in / out towards the cursor |
+| Scroll up / down | Zoom in / out towards the cursor |
 | <kbd>+</kbd> / <kbd>-</kbd> | Zoom in / out around the centre |
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move the view |
 | <kbd>8</kbd> / <kbd>7</kbd> | Increase / decrease the number of iterations (±10) |
 | <kbd>2</kbd> / <kbd>1</kbd> | Next / previous colour palette |
-| <kbd>Esc</kbd> or ❌ | Close the window and quit cleanly |
+| <kbd>Esc</kbd> or window close button | Close the window and quit cleanly |
 
----
-
-## 🏗️ How it works
+## How it works
 
 ```
  argv ──► parsing ──► init (mlx, window, image) ──► render ──► mlx_loop
@@ -197,9 +167,9 @@ The iteration count is normalised to `t = iter / max_iter ∈ [0, 1]`, then turn
 
 `mlx_hook` registers three handlers:
 
-- **key press** → move, zoom, change iterations or palette, quit
-- **mouse button** → zoom while keeping the point under the cursor fixed
-- **window close (`DestroyNotify`)** → free everything and exit
+- **key press**: move, zoom, change iterations or palette, quit
+- **mouse button**: zoom while keeping the point under the cursor fixed
+- **window close (`DestroyNotify`)**: free everything and exit
 
 After each change the whole image is redrawn and pushed to the window.
 
@@ -207,14 +177,10 @@ After each change the whole image is redrawn and pushed to the window.
 
 `close_window` destroys the image, the window and the display, then frees the struct, so the program exits without leaks.
 
----
-
-## 📂 Project structure
+## Project structure
 
 ```
 .
-├── assets/
-│   └── mandelbrot.png       # screenshot used in this README
 ├── ft_fractol.h             # all types, constants and prototypes
 ├── libft/                   # our own C library, cloned by make (not versioned here)
 ├── minilibx-linux/          # MiniLibX, cloned by make (not versioned here)
@@ -232,9 +198,7 @@ After each change the whole image is redrawn and pushed to the window.
     └── utils.c              # put_pixel, ft_atod, clean up
 ```
 
----
-
-## 💻 Examples
+## Examples
 
 ```bash
 ./fractol mandelbrot
@@ -262,24 +226,20 @@ $ echo $?
 1
 ```
 
----
-
-## 🧪 Testing
+## Testing
 
 - invalid arguments (wrong name, wrong count, `1.`, `.5`, `--1`, `1e3`, huge values)
 - deep zooms with high iteration counts to check precision and responsiveness
-- closing with <kbd>Esc</kbd> and with the window's ❌ button
+- closing with <kbd>Esc</kbd> and with the window's close button
 - `valgrind` for leaks:
 
 ```bash
 valgrind --leak-check=full --show-leak-kinds=all ./fractol mandelbrot
 ```
 
-*(The X11 libraries keep some memory of their own, only leaks coming from our code count.)*
+The X11 libraries keep some memory of their own; only leaks coming from our code count.
 
----
-
-## 📚 Resources
+## Resources
 
 - [MiniLibX documentation (harm-smits)](https://harm-smits.github.io/42docs/libs/minilibx)
 - [Mandelbrot set — Wikipedia](https://en.wikipedia.org/wiki/Mandelbrot_set)
@@ -287,16 +247,8 @@ valgrind --leak-check=full --show-leak-kinds=all ./fractol mandelbrot
 - [Burning Ship fractal — Wikipedia](https://en.wikipedia.org/wiki/Burning_Ship_fractal)
 - [Plotting algorithms for the Mandelbrot set](https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set)
 
----
+## Author
 
-## 👤 Author
-
-| | Login | Main areas |
-|---|---|---|
-| 🧑‍💻 | **alehamad** | Everything: parsing, rendering, fractals, colours, events |
-
-<div align="center">
-
-*Made with ☕ at 42*
-
-</div>
+| Login | Work |
+|---|---|
+| **alehamad** | Everything: parsing, rendering, fractals, colours, events |
